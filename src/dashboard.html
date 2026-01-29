@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UAhorro - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+
+        .dashboard-container {
+            padding: 40px;
+        }
+
+        .weather-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .temperature {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+
+        .temperature i {
+            color: #f9d71c;
+            font-size: 3.5rem;
+            margin-left: 15px;
+        }
+        
+        .weather-info .logo {
+            width: 60px;
+            align-self: flex-start;
+        }
+
+        .recommendation {
+            background-color: #e4f0ec;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .charts {
+            width: 100%;
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            background-color: white;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        
+        .chart-placeholder img {
+            width: 100%;
+        }
+
+        .export-button {
+            background-color: #e8a87c;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .back-link {
+            display: block;
+            margin-bottom: 20px;
+            color: #65a89f;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .back-link i {
+            margin-right: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-container {
+                padding: 20px;
+            }
+            .weather-info {
+                flex-direction: column-reverse;
+                align-items: center;
+                text-align: center;
+            }
+            .temperature {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
+        <div class="weather-info">
+            <div class="temperature">
+                41°C <i class="fas fa-sun"></i>
+            </div>
+            <img src="/static/logo.png" alt="UAhorro Logo" class="logo">
+        </div>
+       
+        <div class="recommendation">
+            <p>Mañana a las 3:00 PM habrá un pico de calor de 41°C y baja radiación solar. Pre-enfríen las naves industriales desde las 10:00 AM para reducir el pico de demanda eléctrica y evitar multas por factor de potencia.</p>
+        </div>
+
+        <div class="charts">
+            <div class="chart-placeholder">
+                <img src="{{ graph1_url }}" alt="Chart 1">
+            </div>
+            <div class="chart-placeholder">
+                 <img src="{{ graph2_url }}" alt="Chart 2">
+            </div>
+        </div>
+
+        <button class="export-button">Exportar a csv</button>
+    </div>
+</body>
+</html>

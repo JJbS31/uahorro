@@ -1,6 +1,6 @@
-# Dev environment
-pip
-autopep8
-
-# App
-flask
+Flask==2.2.2
+requests==2.28.1
+pandas==1.5.1
+matplotlib==3.6.2
+Werkzeug==2.2.2
+numpy<2.0
