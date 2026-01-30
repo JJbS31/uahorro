@@ -28,7 +28,7 @@ def dashboard():
         return "Error generating dashboard data. Please check the logs.", 500
 
 def main():
-    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 80)))
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)))
 
 if __name__ == "__main__":
     main()
